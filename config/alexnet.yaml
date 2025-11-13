@@ -1,0 +1,24 @@
+dataset_params:
+  im_path: './dataset/imagenette2/'
+  ann_path: './dataset/imagenette2/noisy_imagenette.csv'
+  num_classes : 10
+
+model_params:
+  im_channels : 3
+  image_mean : [0.485, 0.456, 0.406]
+  image_std : [0.229, 0.224, 0.225]
+  im_size : 256
+  crop_size : 227
+
+train_params:
+  task_name: 'imagenet'
+  model_type: 'alexnet'
+  model_name: 'alexnet'
+  batch_size: 48
+  seed : 1111
+  acc_steps : 1 # increase you want to get gradients from >1 steps(kind of mimicking >1 batch size)
+  num_epochs: 10
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  ckpt_name: 'alexnet.pth'
